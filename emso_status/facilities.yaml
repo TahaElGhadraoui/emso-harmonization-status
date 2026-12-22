@@ -1,0 +1,13 @@
+# How datasets are grouped by regional facility. This never changes a score.
+
+# Declared names that are not official labels -> official label
+aliases:
+  Western Ligurian Sea: Ligurian Sea
+
+# Used only when a dataset declares no facility at all.
+# Case-insensitive patterns on the dataset ID; the first match wins.
+dataset_ids:
+  - pattern: "emso[-_]azores_*"
+    facility: Azores
+  - pattern: "emso[-_]ligure[-_]*"
+    facility: Ligurian Sea

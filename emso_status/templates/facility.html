@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "base.html" import attr, level, meter %}
+{% block title %}{{ name }} · EMSO dataset status{% endblock %}
+{% block main %}
+<p class="crumbs"><a href="/">All facilities</a></p>
+<h1>{{ name }}</h1>
+<dl class="figures">
+  <div><dt>Datasets</dt><dd>{{ summary.total }}</dd></div>
+  <div><dt>Required metadata (average)</dt><dd>{{ summary.average|pct }}</dd></div>
+  {% for key in LEVELS if summary.levels[key] %}<div><dt>{{ level(key) }}</dt><dd>{{ summary.levels[key] }}</dd></div>{% endfor %}
+  <div><dt>Correct structure</dt><dd>{{ summary.operational }}</dd></div>
+</dl>
+{% if top %}
+<h2>What to fix first</h2>
+<p class="hint">The required metadata that is missing or incorrect in the most datasets.</p>
+<table class="gaps"><thead><tr><th>Metadata field</th><th>Datasets affected</th></tr></thead><tbody>
+{% for attribute, count in top %}<tr><td>{{ attr(attribute) }}</td><td><span class="meter"><span class="track" aria-hidden="true"><i style="width:{{ 100 * count / summary.total }}%"></i></span><b>{{ count }} of {{ summary.total }}</b></span></td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+<h2>Datasets, least complete first</h2>
+<div class="scroll"><table>
+<thead><tr><th>Dataset</th><th>Status</th><th>Required metadata</th><th class="n">Optional metadata</th><th>Structure</th><th>Latest data</th></tr></thead><tbody>
+{% for r in rows %}<tr>
+  <td class="id"><a href="/dataset/{{ r.dataset_id|path }}">{{ r.dataset_id }}</a></td><td>{{ level(r.level) }}</td>
+  <td>{{ meter(r.required) }}</td><td class="n">{{ r.optional|pct }}</td>
+  <td>{{ STRUCTURE[r.operational_status] }}</td><td class="date">{{ r.time_end|day }}</td>
+</tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

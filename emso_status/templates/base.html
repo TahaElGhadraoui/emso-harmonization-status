@@ -1,0 +1,28 @@
+{# "$name" is how the harmonizer refers to the name of the variable itself #}
+{% macro attr(name) %}{% if name == "$name" %}Variable name{% else %}<code>{{ name }}</code>{% endif %}{% endmacro %}
+{% macro level(key) %}<span class="level {{ key }}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/>
+{%- if key == "harmonized" %}<path d="M4.5 8.3l2.4 2.4 4.6-5"/>{% elif key == "almost" %}<path d="M8 4v5M8 11.6v.2"/>
+{%- elif key == "work" %}<path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2"/>{% else %}<path d="M5 8h6"/>{% endif %}</svg>{{ LEVELS[key] }}</span>{% endmacro %}
+{% macro meter(value) %}<span class="meter"><span class="track" aria-hidden="true"><i class="{{ value|band }}" style="width:{{ value or 0 }}%"></i></span><b>{{ value|pct }}</b></span>{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}EMSO dataset status{% endblock %}</title>
+<link rel="icon" href="/static/logo.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/static/logo.png" alt="EMSO ERIC" width="94" height="60"><span>Dataset status</span></a>
+  <nav><a href="/status.csv">Download CSV</a><a href="/api/status.json">Download JSON</a></nav>
+</div></header>
+<main class="wrap">
+{% if run %}<p class="checked">Last checked {{ run.finished_at[:16]|replace("T", " ") }} UTC</p>{% endif %}
+{% if run and run.stale %}<p class="notice"><strong>These results are out of date.</strong> The last complete check finished on {{ run.finished_at|day }}.</p>{% endif %}
+{% block main %}{% endblock %}
+</main>
+<footer class="wrap">© {{ year() }} EMSO. All rights reserved.</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    image: emso-status
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/static/style.css', timeout=3)"]
+      interval: 30s
+    logging: &logging
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+
+  # Started by deploy/nightly.sh, never by "docker compose up"
+  check:
+    image: emso-status
+    profiles: [check]
+    command: ["emso-status-check", "--data-dir", "/data"]
+    mem_limit: 3g
+    volumes:
+      - ./data:/data
+    logging: *logging

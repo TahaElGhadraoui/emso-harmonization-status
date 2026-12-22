@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "base.html" import level, meter %}
+{% block main %}
+<h1 class="small">Metadata harmonization status</h1>
+<p class="hint">Shows whether each EMSO dataset is described the way the EMSO metadata specifications require.</p>
+<dl class="figures">
+  <div><dt>Datasets</dt><dd>{{ summary.total }}</dd></div>
+  {% for key in LEVELS if key != "unknown" or summary.levels[key] %}<div><dt>{{ level(key) }}</dt><dd>{{ summary.levels[key] }}</dd></div>{% endfor %}
+  <div><dt>Correct structure</dt><dd>{{ summary.operational }}</dd></div>
+</dl>
+
+<h2>Facilities</h2>
+<div class="scroll"><table class="facilities">
+<thead><tr><th>Facility</th><th class="n">Datasets</th><th class="progress">Required metadata (average)</th><th class="n">Harmonized</th><th class="n">Almost there</th><th class="n">Needs work</th><th class="n">Correct structure</th></tr></thead>
+<tbody>
+{% for f in facilities %}<tr>
+  <th scope="row"><a href="/facility/{{ f.name|path }}">{{ f.name }}</a></th>
+  <td class="n">{{ f.total }}</td>
+  <td class="progress">{{ meter(f.average) }}</td>
+  <td class="n">{{ f.levels.harmonized }}</td><td class="n">{{ f.levels.almost }}</td><td class="n">{{ f.levels.work }}</td><td class="n">{{ f.operational }}</td>
+</tr>{% endfor %}
+</tbody></table></div>
+
+<h2>What this means</h2>
+<dl class="legend">
+  <div><dt>Required metadata</dt><dd>The share of required metadata checks a dataset passes. For a facility, it is the average of its datasets.</dd></div>
+  <div><dt>Bar colors</dt><dd class="key">{% for _, name, label in BANDS %}<span><i class="{{ name }}"></i>{{ label }}</span>{% endfor %}</dd></div>
+  <div><dt>Correct structure</dt><dd>The dataset has the parts EMSO needs, such as time, depth, position, sensor and platform. It does not judge the quality of the measurements.</dd></div>
+  <div><dt>{{ level("harmonized") }}</dt><dd>Required metadata is at 100% and the structure is correct.</dd></div>
+  <div><dt>{{ level("almost") }}</dt><dd>Required metadata is at {{ almost }}% or more, but something is still missing.</dd></div>
+  <div><dt>{{ level("work") }}</dt><dd>Required metadata is below {{ almost }}%.</dd></div>
+  <div><dt>{{ level("unknown") }}</dt><dd>The dataset could not be read during the last check.</dd></div>
+</dl>
+{% endblock %}

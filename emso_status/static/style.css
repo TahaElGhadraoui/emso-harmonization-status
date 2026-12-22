@@ -1,0 +1,75 @@
+@font-face { font-family: "Roboto Condensed"; src: url(roboto-condensed.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --navy: #1c3b6d; --deep: #11264a; --teal: #6ea8b1; --green: #89b33d;
+  --ink: #161b1d; --soft: #526166; --line: #dfe5e8; --wash: #f0f4f7;
+  --full: #1d7a3a; --high: #89b33d; --good: #f5c211; --low: #ee7d22; --poor: #d0312d; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.55 Inter, sans-serif; color: var(--ink); background: #fff; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--navy); text-underline-offset: 3px; text-decoration-color: var(--teal); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.top { background: var(--deep); border-bottom: 4px solid var(--green); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; }
+.top a { color: #fff; text-decoration: none; }
+.top nav { display: flex; gap: 20px; } .top nav a:hover { text-decoration: underline; }
+.brand { display: flex; align-items: center; gap: 18px; font: 500 22px "Roboto Condensed", sans-serif; }
+h1, h2 { font-family: "Roboto Condensed", sans-serif; color: var(--navy); line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 600; max-width: 22em; margin: 44px 0 28px; }
+h1.id { font-size: clamp(24px, 3.2vw, 36px); overflow-wrap: anywhere; margin-bottom: 12px; }
+h2 { font-size: 25px; font-weight: 600; margin: 48px 0 10px; }
+.checked { float: right; margin: 32px 0 0 24px; font-size: 14px; color: var(--soft); }
+.crumbs { margin: 32px 0 -28px; }
+.lead { margin: 0 0 28px; } .lead span, .hint, small, footer { color: var(--soft); }
+.hint { margin: 0 0 14px; max-width: 44em; }
+h1.small { font-size: 28px; margin: 32px 0 6px; }
+.small + .hint { max-width: none; margin-bottom: 20px; }
+.figures { display: flex; flex-wrap: wrap; gap: 20px 44px; margin: 0; padding: 20px 0; border-block: 1px solid var(--line); }
+.figures dt { display: flex; align-items: center; height: 24px; font-size: 14px; color: var(--soft); }
+.figures dd { margin: 4px 0 0; font: 600 38px/1.1 "Roboto Condensed", sans-serif; color: var(--navy); }
+.figures dd.word { font-size: 24px; line-height: 42px; }
+.level { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--ink); }
+.level svg { width: 16px; height: 16px; flex: none; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.level path { stroke: #fff; }
+.harmonized circle { fill: var(--full); } .almost circle { fill: var(--high); } .almost path { stroke: #0b0b0b; }
+.work circle { fill: var(--poor); } .unknown circle { fill: var(--soft); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 10px 18px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-weight: 500; font-size: 13px; color: var(--soft); vertical-align: bottom; }
+tbody tr:hover { background: var(--wash); }
+tbody th { font-weight: 600; white-space: nowrap; }
+.n { text-align: right; font-variant-numeric: tabular-nums; }
+.facilities td { vertical-align: middle; }
+.progress { width: 36%; min-width: 210px; padding-left: 14px; }
+.progress .meter { display: flex; gap: 14px; }
+.progress .track { flex: 1; width: auto; height: 14px; border-radius: 7px; }
+.progress .track i { border-radius: 7px; }
+.progress b { width: 52px; text-align: right; }
+.meter { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.track { width: 110px; height: 8px; background: var(--line); border-radius: 0 4px 4px 0; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--navy); border-radius: 0 4px 4px 0; }
+.track i.full, .key i.full { background: var(--full); } .track i.high, .key i.high { background: var(--high); }
+.track i.good, .key i.good { background: var(--good); } .track i.low, .key i.low { background: var(--low); }
+.track i.poor, .key i.poor { background: var(--poor); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 22px; } .key span { display: inline-flex; align-items: center; gap: 8px; }
+.key i { width: 22px; height: 10px; border-radius: 5px; }
+.gaps { max-width: 640px; }
+.legend { margin: 14px 0 0; } .legend div { display: grid; grid-template-columns: 160px 1fr; padding: 6px 0; } .legend dd { margin: 0; }
+code { font-size: 13px; }
+details summary { cursor: pointer; color: var(--navy); }
+.issues { table-layout: fixed; min-width: 820px; }
+.issues col:nth-child(1) { width: 23%; } .issues col:nth-child(2) { width: 30%; } .issues col:nth-child(3) { width: 25%; }
+.issues td { padding: 12px 28px 12px 0; overflow-wrap: anywhere; }
+.issues td p { margin: 8px 0 0; } .issues .fix { color: var(--soft); font-size: 14px; }
+.names { list-style: none; margin: 10px 0 4px; padding: 0 0 0 14px; border-left: 2px solid var(--line); }
+.names li { padding: 4px 0; line-height: 1.4; }
+h2 + .notice { margin: 14px 0 18px; }
+.more { margin-top: 40px; } .more > summary { font-weight: 600; }
+.notice { clear: both; margin: 28px 0 0; padding: 14px 18px; background: #fff6df; }
+.notice pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; margin: 8px 0 0; }
+footer.wrap { text-align: center; margin-top: 64px; padding-block: 20px 40px; border-top: 1px solid var(--line); font-size: 13px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 640px) { .checked { float: none; margin: 20px 0 -16px; } .facilities th, .facilities td { padding-right: 10px; } .facilities tbody th { white-space: normal; } .progress { min-width: 170px; padding-left: 4px; } .progress .meter { gap: 6px; } .wrap { padding: 0 16px; } .legend div { grid-template-columns: 1fr; } .figures { gap: 16px 28px; } }
+td.date { white-space: nowrap; }
+td.id { overflow-wrap: anywhere; }

@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!emso_status
+!deploy/constraints.txt
+!metadata-harmonizer/pyproject.toml
+!metadata-harmonizer/pypi.md
+!metadata-harmonizer/LICENSE
+!metadata-harmonizer/src
+**/__pycache__
+**/*.egg-info

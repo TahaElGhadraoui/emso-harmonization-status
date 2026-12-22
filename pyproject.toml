@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emso-status"
+version = "0.1.0"
+description = "Nightly metadata harmonization status of EMSO ERIC datasets"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "emso-metadata-harmonizer==1.1.2+emso.2",  # our patched copy in metadata-harmonizer/
+  "fastapi",
+  "jinja2",
+  "PyYAML",
+  "requests",
+  "uvicorn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+emso-status-check = "emso_status.run:main"
+
+[tool.setuptools]
+packages = ["emso_status"]
+
+[tool.setuptools.package-data]
+emso_status = ["facilities.yaml", "templates/*", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

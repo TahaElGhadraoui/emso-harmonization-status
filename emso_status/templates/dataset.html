@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "base.html" import attr, level, meter %}
+{% block title %}{{ d.dataset_id }} · EMSO dataset status{% endblock %}
+{% macro names(items) %}<ul class="names">{% for n in items %}<li>{{ n }}</li>{% endfor %}</ul>{% endmacro %}
+{% macro issues(items) %}<div class="scroll"><table class="issues">
+<colgroup><col><col><col><col></colgroup>
+<thead><tr><th>Metadata field</th><th>Problem</th><th>Current value</th><th>Found in</th></tr></thead><tbody>
+{% for i in items %}<tr>
+<td>{{ attr(i.attribute) }}</td>
+<td>{% if i.rejected|length > 1 %}<details><summary>{{ i.rejected|length }} values are not accepted</summary>{{ names(i.rejected) }}</details>
+{% elif i.rejected %}“{{ i.rejected[0] }}” is not accepted{% else %}{{ i.message|plain }}{% endif %}
+{% if i.hint %}<p class="fix">{{ i.hint }}</p>{% endif %}</td>
+<td>{% if i.value|length > 90 %}<details><summary>Show value</summary><p>{{ i.value }}</p></details>{% else %}{{ i.value or "–" }}{% endif %}</td>
+<td>{% if i.variables == ["global"] %}Whole dataset{% elif i.variables|length == 1 %}{{ i.variables[0] }}{% else %}<details><summary>{{ i.variables|length }} variables</summary>{{ names(i.variables) }}</details>{% endif %}</td>
+</tr>{% endfor %}
+</tbody></table></div>{% endmacro %}
+{% block main %}
+<p class="crumbs"><a href="/">All facilities</a> / <a href="/facility/{{ d.facility|path }}">{{ d.facility }}</a></p>
+<h1 class="id">{{ d.dataset_id }}</h1>
+<p class="lead">{{ d.title or "" }}{% if d.institution %}<br><span>{{ d.institution }}</span>{% endif %}<br><a href="{{ run.source }}/info/{{ d.dataset_id|path }}/index.html">View on ERDDAP</a></p>
+<dl class="figures">
+  <div><dt>Status</dt><dd class="word">{{ level(d.level) }}</dd></div>
+  <div><dt>Required metadata</dt><dd>{{ d.required|pct }}</dd><small>{{ d.req_passed }} of {{ d.req_total }} checks passed</small></div>
+  <div><dt>Optional metadata</dt><dd>{{ d.optional|pct }}</dd><small>{{ d.opt_passed }} of {{ d.opt_total }} checks passed</small></div>
+  <div><dt>Structure</dt><dd class="word">{{ STRUCTURE[d.operational_status] }}</dd></div>
+</dl>
+{% if d.message %}<div class="notice"><strong>We could not check everything. The server answered:</strong><pre>{{ d.message }}</pre></div>{% endif %}
+
+{% if d.facility_source != "current" %}<h2>Facility name</h2>
+<p>{% if d.facility_source == "old" %}This dataset uses the old field name <code>emso_facility</code>. Rename it to <code>emso_regional_facility_name</code>.
+{% elif d.metadata_status == "unreachable" %}The facility could not be read during this check.
+{% else %}This dataset does not declare a facility. Add <code>emso_regional_facility_name</code>{% if d.facility_source == "mapping" %}. We list it under {{ d.facility }} because of its ID{% endif %}.{% endif %}
+{% if d.facility_declared and d.facility_declared != d.facility %}“{{ d.facility_declared }}” is not an official facility label; use “{{ d.facility }}”.{% endif %}</p>{% endif %}
+
+{% if d.metadata_status == "checked" %}
+<h2>What to fix</h2>
+{% if untyped %}<p class="notice"><strong>Start with <code>variable_type</code>.</strong> {{ untyped }} variable{{ "s do" if untyped > 1 else " does" }} not have a valid type, so {{ "they are" if untyped > 1 else "it is" }} checked as {{ "measurements" if untyped > 1 else "a measurement" }}, even time or latitude. Setting the type first can clear many of the other problems in this list.</p>{% endif %}
+{% if required %}{{ issues(required) }}{% else %}<p>Nothing to fix. All required metadata is in place.</p>{% endif %}
+{% endif %}
+{% if details.errors or details.warnings %}
+<h2>{{ "Structure problems" if details.errors else "Structure warnings" }}</h2>
+<ul>{% for e in details.errors %}<li>{{ e }}</li>{% endfor %}{% for w in details.warnings %}<li>Warning: {{ w }}</li>{% endfor %}</ul>
+{% endif %}
+{% if optional %}<details class="more"><summary>Optional improvements ({{ optional|length }})</summary>{{ issues(optional) }}</details>{% endif %}
+<h2>History</h2>
+<p class="hint">Shows only the checks where something changed.</p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Status</th><th>Required metadata</th><th>Structure</th><th>Specifications version</th><th>Harmonizer version</th></tr></thead><tbody>
+{% for h in history %}<tr><td>{{ h.finished_at|day }}</td><td>{{ level(h.level) }}</td><td>{{ meter(h.required) }}</td><td>{{ STRUCTURE[h.operational_status] }}</td><td>{{ h.specs_version }}</td><td>{{ h.harmonizer_version }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

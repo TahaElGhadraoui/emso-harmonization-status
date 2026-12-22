@@ -46,6 +46,19 @@ On Ubuntu 24.04:
    curl http://127.0.0.1:8000/health
    ```
 
+   If the check stops with a connection timeout to `erddap.emso.eu`, the server cannot reach ERDDAP through its
+   public address, which happens inside the same network. Create `compose.override.yaml` next to `compose.yaml`
+   with the internal address of the reverse proxy, then run the check again:
+
+   ```yaml
+   services:
+     check:
+       extra_hosts:
+         - "erddap.emso.eu:INTERNAL_PROXY_IP"
+   ```
+
+   Git ignores this file, so the internal address stays on the server. Keep a copy: a new server needs it too.
+
 3. Run the check every night at 02:00 (server time) with `crontab -e`:
 
    ```
